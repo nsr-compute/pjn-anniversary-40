@@ -27,7 +27,7 @@ h1,h2,.big{font-family:Outfit,system-ui,sans-serif}
 .big{font-size:clamp(40px,8vw,68px);font-weight:700;line-height:1}
 .of{color:#d7e3dc;margin-top:6px}
 .meter{height:18px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;display:flex;margin-top:16px}
-.meter span{display:block;height:100%;transition:width .6s}
+.meter span{display:block;height:100%;background:var(--glow);border-radius:99px;transition:width .6s}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:#e6eee9}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .ground{background:var(--pine);height:28px}
@@ -37,7 +37,7 @@ h1,h2,.big{font-family:Outfit,system-ui,sans-serif}
 .person .nm{font-weight:600;display:flex;align-items:center;gap:8px}
 .person .nm i{width:12px;height:12px;border-radius:50%}
 .person small{color:var(--mute)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .stat b{display:block;font-family:Outfit;font-size:26px}
 .stat span{color:var(--mute);font-size:14px}
 h2{font-size:24px;margin:0 0 12px}
@@ -66,7 +66,7 @@ details{margin-top:20px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .foot{color:var(--mute);font-size:14px}
 @media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.scene{max-height:200px}}
-@media(max-width:460px){.stats{grid-template-columns:1fr}}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.meter span{transition:none}}
 </style>
 </head>
@@ -81,7 +81,6 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <div class="big" id="tot">$0</div>
     <div class="of" id="of">Loading…</div>
     <div class="meter" id="meter" role="img" aria-label="Progress toward goal"></div>
-    <div class="legend" id="legend"></div>
    </div>
   </div>
   <svg class="scene" viewBox="0 0 480 300" aria-hidden="true">
@@ -118,9 +117,9 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 
 <section class="band">
  <div class="wrap">
-  <div class="grid" id="people"></div>
   <div class="stats">
    <div class="card stat"><b id="sLeft">—</b><span id="sLeftL">left to goal</span></div>
+   <div class="card stat"><b id="sPace">—</b><span id="sPaceL">a month gets us there</span></div>
    <div class="card stat"><b id="sDays">—</b><span id="sDaysL">until booking</span></div>
    <div class="card stat"><b id="sMonth">$0</b><span>added this month</span></div>
   </div>
@@ -132,7 +131,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <div class="card">
    <h2>Add money set aside</h2>
    <form id="f">
-    <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Who</div><div class="who" id="who"></div></div>
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Logging as <span style="font-weight:400;color:var(--mute)">(never shown on the page)</span></div><div class="who" id="who"></div></div>
     <div class="row">
      <label>Amount ($)<input id="amt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="100" required></label>
      <label>Date<input id="dt" type="date" required></label>
@@ -159,7 +158,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
    </details>
   </div>
   <div class="card">
-   <h2>History</h2>
+   <h2>Every bit added</h2>
    <ul class="log" id="log"><li class="empty" style="display:block">Nothing logged yet. The first entry starts the meter.</li></ul>
   </div>
  </div>
@@ -198,16 +197,16 @@ function render(){
  const g=+S.goal||0;
  $('of').textContent=!loaded?'Loading…':g?`${Math.min(100,Math.round(tot/g*100))}% of the ${money(g)} goal`:'Set a goal below to see progress';
  const base=Math.max(g,tot)||1;
- $('meter').innerHTML=per.map((p,i)=>`<span style="width:${p/base*100}%;background:${C[i]}"></span>`).join('');
- $('legend').innerHTML=S.names.map((n,i)=>`<span><i style="background:${C[i]}"></i>${esc(n)}</span>`).join('');
- $('people').innerHTML=S.names.map((n,i)=>`<div class="card person"><div class="nm"><i style="background:${C[i]}"></i>${esc(n)}</div><div class="amt">${money(per[i])}</div><small>${last[i]?'Last added '+esc(fmt(last[i])):'Nothing added yet'}</small></div>`).join('');
+ $('meter').innerHTML=`<span style="width:${tot/base*100}%"></span>`;
  $('sLeft').textContent=g?money(Math.max(0,g-tot)):'—';
  $('sLeftL').textContent=g?(tot>=g?'goal reached!':'left to goal'):'no goal set yet';
  if(S.bookby){const bd=pd(S.bookby),now=new Date(),days=Math.ceil((bd-pd(today()))/864e5),mo=Math.max(0,(bd.getFullYear()-now.getFullYear())*12+bd.getMonth()-now.getMonth());
   $('sDays').textContent=days>0?(mo>=2?mo+' months':days+' days'):'Booking time';$('sDaysL').textContent='until booking ('+fmt(S.bookby)+')'}
  $('sMonth').textContent=money(mon);
+ if(g&&S.bookby&&tot<g){const bd=pd(S.bookby),now=new Date(),mo=Math.max(1,(bd.getFullYear()-now.getFullYear())*12+bd.getMonth()-now.getMonth());$('sPace').textContent=money(Math.ceil((g-tot)/mo));$('sPaceL').textContent='a month, all together, gets us there'}
+ else{$('sPace').textContent=g&&tot>=g?'Done':'—';$('sPaceL').textContent=g?(tot>=g?'we made it':'a month gets us there'):'set a goal to see the pace'}
  const list=[...deps].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
- $('log').innerHTML=list.length?list.map(d=>`<li><i style="background:${C[d.who|0]}"></i><div><b>${esc(S.names[d.who|0]||'')}</b><small>${esc(fmt(d.date))}${d.note?' · '+esc(d.note):''}</small></div><span class="a">${money(d.amount)}</span><button class="x" data-id="${esc(d.id)}" aria-label="Remove entry">×</button></li>`).join(''):`<li class="empty" style="display:block">${loaded?'Nothing logged yet. The first entry starts the meter.':'Loading…'}</li>`;
+ $('log').innerHTML=list.length?list.map(d=>`<li><i style="background:var(--glow)"></i><div><b>Set aside</b><small>${esc(fmt(d.date))}${d.note?' · '+esc(d.note):''}</small></div><span class="a">${money(d.amount)}</span><button class="x" data-id="${esc(d.id)}" aria-label="Remove entry">×</button></li>`).join(''):`<li class="empty" style="display:block">${loaded?'Nothing logged yet. The first entry starts the meter.':'Loading…'}</li>`;
  renderWho();
 }
 function fillSettings(){$('goal').value=S.goal||'';$('bookby').value=S.bookby||'';S.names.forEach((n,i)=>$('n'+i).value=n)}
@@ -234,10 +233,10 @@ $('sf').onsubmit=async e=>{e.preventDefault();if(!fund)return;
  catch(err){$('smsg').textContent='Could not save settings.'}};
 
 render();fillSettings();
-const key=(location.hash||'').slice(1);
+const key=(location.hash||'').slice(1)||window.FUND_KEY||'';
 const cfg=window.FIREBASE_CONFIG;
 if(!cfg||!cfg.projectId||cfg.projectId.startsWith('PASTE')){$('of').textContent='Firebase isn’t set up yet. See the README.'}
-else if(!/^[A-Za-z0-9]{24,}$/.test(key)){$('of').textContent='Open the full link that was shared with you (it ends with a # code).'}
+else if(!/^[A-Za-z0-9]{24,}$/.test(key)){$('of').textContent='This page isn\u2019t set up yet.'}
 else{
  const t=setTimeout(()=>{if(!loaded)$('of').textContent='Could not load the shared tally. Check your connection and reload.'},10000);
  firebase.initializeApp(cfg);
