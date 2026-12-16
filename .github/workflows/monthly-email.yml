@@ -1,0 +1,22 @@
+name: Monthly cabin fund email
+
+on:
+  schedule:
+    # 1st of every month, 14:17 UTC (8:17 AM Central in winter, 9:17 AM in summer)
+    - cron: "17 14 1 * *"
+  workflow_dispatch: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save nodemailer@6.9.14
+      - run: node scripts/monthly-email.mjs
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}

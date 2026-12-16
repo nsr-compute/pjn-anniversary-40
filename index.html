@@ -26,6 +26,8 @@ h1,h2,.big{font-family:Outfit,system-ui,sans-serif}
 .total{padding-bottom:28px}
 .big{font-size:clamp(40px,8vw,68px);font-weight:700;line-height:1}
 .of{color:#d7e3dc;margin-top:6px}
+.goalbtn{margin-top:14px;background:var(--glow);color:#1d1a10;border:0;font-weight:600;padding:0 18px;cursor:pointer}
+.goalbtn:hover{filter:brightness(1.07)}
 .meter{height:18px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;display:flex;margin-top:16px}
 .meter span{display:block;height:100%;background:var(--glow);border-radius:99px;transition:width .6s}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:#e6eee9}
@@ -81,6 +83,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <div class="big" id="tot">$0</div>
     <div class="of" id="of">Loading…</div>
     <div class="meter" id="meter" role="img" aria-label="Progress toward goal"></div>
+    <button type="button" class="goalbtn" id="goalBtn">Set the goal</button>
    </div>
   </div>
   <svg class="scene" viewBox="0 0 480 300" aria-hidden="true">
@@ -140,7 +143,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <button class="go" type="submit" id="sub">Add to the fund</button>
     <p class="msg" id="msg" role="status"></p>
    </form>
-   <details>
+   <details id="gset">
     <summary>Goal, booking date and names</summary>
     <form id="sf">
      <div class="row">
@@ -203,6 +206,7 @@ function render(){
  if(S.bookby){const bd=pd(S.bookby),now=new Date(),days=Math.ceil((bd-pd(today()))/864e5),mo=Math.max(0,(bd.getFullYear()-now.getFullYear())*12+bd.getMonth()-now.getMonth());
   $('sDays').textContent=days>0?(mo>=2?mo+' months':days+' days'):'Booking time';$('sDaysL').textContent='until booking ('+fmt(S.bookby)+')'}
  $('sMonth').textContent=money(mon);
+ $('goalBtn').textContent=g?'Change the goal':'Set the goal';
  if(g&&S.bookby&&tot<g){const bd=pd(S.bookby),now=new Date(),mo=Math.max(1,(bd.getFullYear()-now.getFullYear())*12+bd.getMonth()-now.getMonth());$('sPace').textContent=money(Math.ceil((g-tot)/mo));$('sPaceL').textContent='a month, all together, gets us there'}
  else{$('sPace').textContent=g&&tot>=g?'Done':'—';$('sPaceL').textContent=g?(tot>=g?'we made it':'a month gets us there'):'set a goal to see the pace'}
  const list=[...deps].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
@@ -232,6 +236,7 @@ $('sf').onsubmit=async e=>{e.preventDefault();if(!fund)return;
  try{await fund.collection('meta').doc('settings').set({goal:Math.max(0,+$('goal').value||0),bookby:$('bookby').value||'',names:ns});$('smsg').textContent='Saved.'}
  catch(err){$('smsg').textContent='Could not save settings.'}};
 
+$('goalBtn').onclick=()=>{$('gset').open=true;$('gset').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});setTimeout(()=>$('goal').focus({preventScroll:true}),350)};
 render();fillSettings();
 const key=(location.hash||'').slice(1)||window.FUND_KEY||'';
 const cfg=window.FIREBASE_CONFIG;
