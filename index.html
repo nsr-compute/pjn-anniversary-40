@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cabin anniversary fund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5ef,#0f1a14);--card:light-dark(#ffffff,#18261d);--ink:light-dark(#17241b,#eaf0e8);--mute:light-dark(#5b6a5f,#9fb0a3);
+--line:light-dark(#e3e0d4,#2a3a2f);--pine:#1f4a33;--pine2:#2f6a48;--glow:#f5b83d;
+--p0:#e0703f;--p1:#3e8fb0;--p2:#9a6bc4;--field:light-dark(#f2efe6,#132019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,.big{font-family:Outfit,system-ui,sans-serif}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{position:relative;color:#fff;background:linear-gradient(#20344a,#3b5b6e 55%,#5d7a6a);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem);padding-bottom:0;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 6px}
+.hero p{margin:0;color:#d7e3dc}
+.scene{display:block;width:100%;height:auto}
+.total{padding-bottom:28px}
+.big{font-size:clamp(40px,8vw,68px);font-weight:700;line-height:1}
+.of{color:#d7e3dc;margin-top:6px}
+.meter{height:18px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;display:flex;margin-top:16px}
+.meter span{display:block;height:100%;transition:width .6s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:#e6eee9}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.ground{background:var(--pine);height:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.person .amt{font-family:Outfit;font-size:30px;font-weight:600}
+.person .nm{font-weight:600;display:flex;align-items:center;gap:8px}
+.person .nm i{width:12px;height:12px;border-radius:50%}
+.person small{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat b{display:block;font-family:Outfit;font-size:26px}
+.stat span{color:var(--mute);font-size:14px}
+h2{font-size:24px;margin:0 0 12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+input,select{border:1px solid var(--line);background:var(--field);color:var(--ink);padding:8px 12px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who button{flex:1;border:2px solid var(--line);background:var(--field);color:var(--ink);font-weight:600;padding:0 12px}
+.who button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--field))}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.go{background:var(--pine2);color:#fff;border:0;font-weight:600;cursor:pointer}
+.go:hover{background:var(--pine)}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;padding:0 14px}
+.msg{min-height:1.4em;font-size:14px;color:var(--mute);margin:0}
+ul.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.log li i{width:12px;height:12px;border-radius:50%}
+.log .a{font-family:Outfit;font-weight:600;font-size:18px}
+.log small{color:var(--mute);display:block}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;min-width:44px;font-size:20px}
+.empty{color:var(--mute);padding:24px 0;text-align:center}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.foot{color:var(--mute);font-size:14px}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.scene{max-height:200px}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.meter span{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div class="total">
+   <h1>Mom &amp; Dad's 40th cabin fund</h1>
+   <p>Five days away, just the two of them. Everyone adds what they want, whenever they want.</p>
+   <div style="margin-top:22px">
+    <div class="big" id="tot">$0</div>
+    <div class="of" id="of">Loading…</div>
+    <div class="meter" id="meter" role="img" aria-label="Progress toward goal"></div>
+    <div class="legend" id="legend"></div>
+   </div>
+  </div>
+  <svg class="scene" viewBox="0 0 480 300" aria-hidden="true">
+   <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd879"/><stop offset="1" stop-color="#f5a93d"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>
+   </defs>
+   <circle cx="400" cy="60" r="22" fill="#f4eccf" opacity=".9"/>
+   <path d="M0 170 Q90 110 180 150 T360 130 T480 140 V300 H0Z" fill="#4c6b62" opacity=".7"/>
+   <path d="M0 200 Q120 150 230 185 T480 170 V300 H0Z" fill="#3a5a4a"/>
+   <g fill="#2a4a37">
+    <path d="M40 260 L70 150 L100 260Z"/><path d="M85 262 L110 175 L135 262Z"/>
+    <path d="M380 262 L410 160 L440 262Z"/><path d="M425 265 L450 190 L475 265Z"/>
+   </g>
+   <circle cx="250" cy="205" r="90" fill="url(#halo)"/>
+   <g>
+    <rect x="185" y="180" width="140" height="85" fill="#7a4a2b"/>
+    <g stroke="#5e3820" stroke-width="2"><line x1="185" y1="197" x2="325" y2="197"/><line x1="185" y1="214" x2="325" y2="214"/><line x1="185" y1="231" x2="325" y2="231"/><line x1="185" y1="248" x2="325" y2="248"/></g>
+    <path d="M170 184 L255 122 L340 184Z" fill="#3b2a22"/>
+    <path d="M255 122 L340 184 L318 184 L255 138Z" fill="#2a1e18"/>
+    <rect x="290" y="128" width="16" height="34" fill="#5a4a40"/>
+    <rect x="203" y="200" width="34" height="30" rx="3" fill="url(#win)"/>
+    <line x1="220" y1="200" x2="220" y2="230" stroke="#7a4a2b" stroke-width="3"/>
+    <rect x="270" y="210" width="34" height="55" rx="3" fill="#4a2c1a"/>
+    <circle cx="297" cy="240" r="2.5" fill="#f5b83d"/>
+    <path d="M298 128 q8 -14 0 -26 q-8 -12 4 -24" stroke="#c9d3d0" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
+   </g>
+   <path d="M0 262 H480 V300 H0Z" fill="#1f4a33"/>
+   <path d="M255 300 Q270 280 290 265 L300 265 Q285 282 280 300Z" fill="#6b5a45" opacity=".6"/>
+  </svg>
+ </div>
+</section>
+<div class="ground"></div>
+
+<section class="band">
+ <div class="wrap">
+  <div class="grid" id="people"></div>
+  <div class="stats">
+   <div class="card stat"><b id="sLeft">—</b><span id="sLeftL">left to goal</span></div>
+   <div class="card stat"><b id="sDays">—</b><span id="sDaysL">until booking</span></div>
+   <div class="card stat"><b id="sMonth">$0</b><span>added this month</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div class="card">
+   <h2>Add money set aside</h2>
+   <form id="f">
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Who</div><div class="who" id="who"></div></div>
+    <div class="row">
+     <label>Amount ($)<input id="amt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="100" required></label>
+     <label>Date<input id="dt" type="date" required></label>
+    </div>
+    <label>Note (optional)<input id="note" maxlength="80" placeholder="December envelope"></label>
+    <button class="go" type="submit" id="sub">Add to the fund</button>
+    <p class="msg" id="msg" role="status"></p>
+   </form>
+   <details>
+    <summary>Goal, booking date and names</summary>
+    <form id="sf">
+     <div class="row">
+      <label>Goal ($)<input id="goal" type="number" min="0" step="1" placeholder="e.g. 2500"></label>
+      <label>Book by<input id="bookby" type="date"></label>
+     </div>
+     <div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <label>Person 1<input id="n0" maxlength="20"></label>
+      <label>Person 2<input id="n1" maxlength="20"></label>
+      <label>Person 3<input id="n2" maxlength="20"></label>
+     </div>
+     <button class="ghost" type="submit">Save settings</button>
+     <p class="msg" id="smsg" role="status"></p>
+    </form>
+   </details>
+  </div>
+  <div class="card">
+   <h2>History</h2>
+   <ul class="log" id="log"><li class="empty" style="display:block">Nothing logged yet. The first entry starts the meter.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap foot">No money moves through this page. It's just a shared tally of what each of you has set aside on your own. Keep the link private: anyone with it can add entries.</div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const C=['var(--p0)','var(--p1)','var(--p2)'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>pd(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+let S={names:['Noah','Paige','Ariel'],goal:0,bookby:'2027-08-01'};
+let deps=[],who=0,fund=null,loaded=false,settingsLoaded=false;
+try{const w=localStorage.getItem('cabin-who');if(w!==null)who=+w||0}catch(e){}
+$('dt').value=today();
+
+function renderWho(){
+ $('who').innerHTML=S.names.map((n,i)=>`<button type="button" style="--c:${C[i]}" aria-pressed="${i===who}" data-i="${i}">${esc(n)}</button>`).join('');
+}
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=+b.dataset.i;try{localStorage.setItem('cabin-who',who)}catch(e){}renderWho()};
+
+function render(){
+ const per=[0,0,0],last=[null,null,null];let tot=0,mon=0;const ym=today().slice(0,7);
+ for(const d of deps){const i=d.who|0;if(i<0||i>2)continue;per[i]+=+d.amount||0;tot+=+d.amount||0;if((d.date||'').slice(0,7)===ym)mon+=+d.amount||0;if(!last[i]||d.date>last[i])last[i]=d.date}
+ $('tot').textContent=money(tot);
+ const g=+S.goal||0;
+ $('of').textContent=!loaded?'Loading…':g?`${Math.min(100,Math.round(tot/g*100))}% of the ${money(g)} goal`:'Set a goal below to see progress';
+ const base=Math.max(g,tot)||1;
+ $('meter').innerHTML=per.map((p,i)=>`<span style="width:${p/base*100}%;background:${C[i]}"></span>`).join('');
+ $('legend').innerHTML=S.names.map((n,i)=>`<span><i style="background:${C[i]}"></i>${esc(n)}</span>`).join('');
+ $('people').innerHTML=S.names.map((n,i)=>`<div class="card person"><div class="nm"><i style="background:${C[i]}"></i>${esc(n)}</div><div class="amt">${money(per[i])}</div><small>${last[i]?'Last added '+esc(fmt(last[i])):'Nothing added yet'}</small></div>`).join('');
+ $('sLeft').textContent=g?money(Math.max(0,g-tot)):'—';
+ $('sLeftL').textContent=g?(tot>=g?'goal reached!':'left to goal'):'no goal set yet';
+ if(S.bookby){const bd=pd(S.bookby),now=new Date(),days=Math.ceil((bd-pd(today()))/864e5),mo=Math.max(0,(bd.getFullYear()-now.getFullYear())*12+bd.getMonth()-now.getMonth());
+  $('sDays').textContent=days>0?(mo>=2?mo+' months':days+' days'):'Booking time';$('sDaysL').textContent='until booking ('+fmt(S.bookby)+')'}
+ $('sMonth').textContent=money(mon);
+ const list=[...deps].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
+ $('log').innerHTML=list.length?list.map(d=>`<li><i style="background:${C[d.who|0]}"></i><div><b>${esc(S.names[d.who|0]||'')}</b><small>${esc(fmt(d.date))}${d.note?' · '+esc(d.note):''}</small></div><span class="a">${money(d.amount)}</span><button class="x" data-id="${esc(d.id)}" aria-label="Remove entry">×</button></li>`).join(''):`<li class="empty" style="display:block">${loaded?'Nothing logged yet. The first entry starts the meter.':'Loading…'}</li>`;
+ renderWho();
+}
+function fillSettings(){$('goal').value=S.goal||'';$('bookby').value=S.bookby||'';S.names.forEach((n,i)=>$('n'+i).value=n)}
+
+let pendingDel=null;
+$('log').onclick=async e=>{const b=e.target.closest('.x');if(!b||!fund)return;
+ if(pendingDel!==b.dataset.id){pendingDel=b.dataset.id;b.textContent='Remove?';b.style.fontSize='14px';b.style.color='#c0392b';setTimeout(()=>{if(pendingDel===b.dataset.id){pendingDel=null;render()}},4000);return}
+ pendingDel=null;try{await fund.collection('deposits').doc(b.dataset.id).delete()}catch(err){$('msg').textContent='Could not remove that entry.'}};
+
+$('f').onsubmit=async e=>{e.preventDefault();
+ const a=Math.round(parseFloat($('amt').value)*100)/100;
+ if(!(a>0)){$('msg').textContent='Enter an amount above zero.';return}
+ if(!fund){$('msg').textContent='Not connected. Open the full link that was shared with you.';return}
+ $('sub').disabled=true;
+ try{await fund.collection('deposits').add({who,amount:a,date:$('dt').value||today(),note:$('note').value.trim().slice(0,80),createdAt:Date.now()});
+  $('msg').textContent=`Added ${money(a)} for ${S.names[who]}.`;$('amt').value='';$('note').value=''}
+ catch(err){$('msg').textContent='Could not save. Check your connection and try again.'}
+ $('sub').disabled=false};
+
+$('sf').onsubmit=async e=>{e.preventDefault();if(!fund)return;
+ if(!settingsLoaded){$('smsg').textContent='Still loading. Try again in a moment.';return}
+ const ns=[0,1,2].map(i=>$('n'+i).value.trim().slice(0,20)||S.names[i]);
+ try{await fund.collection('meta').doc('settings').set({goal:Math.max(0,+$('goal').value||0),bookby:$('bookby').value||'',names:ns});$('smsg').textContent='Saved.'}
+ catch(err){$('smsg').textContent='Could not save settings.'}};
+
+render();fillSettings();
+const key=(location.hash||'').slice(1);
+const cfg=window.FIREBASE_CONFIG;
+if(!cfg||!cfg.projectId||cfg.projectId.startsWith('PASTE')){$('of').textContent='Firebase isn’t set up yet. See the README.'}
+else if(!/^[A-Za-z0-9]{24,}$/.test(key)){$('of').textContent='Open the full link that was shared with you (it ends with a # code).'}
+else{
+ const t=setTimeout(()=>{if(!loaded)$('of').textContent='Could not load the shared tally. Check your connection and reload.'},10000);
+ firebase.initializeApp(cfg);
+ fund=firebase.firestore().collection('funds').doc(key);
+ fund.collection('deposits').onSnapshot(s=>{clearTimeout(t);loaded=true;deps=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{clearTimeout(t);$('of').textContent='Could not load the shared tally.'});
+ fund.collection('meta').doc('settings').onSnapshot(s=>{settingsLoaded=true;if(s.exists){const d=s.data();S={names:Array.isArray(d.names)&&d.names.length===3?d.names.map(String):S.names,goal:+d.goal||0,bookby:d.bookby||''}}render();fillSettings()},()=>{settingsLoaded=true});
+}
+}
+</script>
+</body>
+</html>

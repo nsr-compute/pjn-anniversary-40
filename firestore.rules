@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Data lives under funds/<secret code from the link>. Nobody can list funds,
+    // so only people with the full link can read or write.
+    match /funds/{fund}/deposits/{id} {
+      allow read, delete: if fund.size() >= 24;
+      allow create, update: if fund.size() >= 24
+        && request.resource.data.keys().hasOnly(['who','amount','date','note','createdAt'])
+        && request.resource.data.who in [0, 1, 2]
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount < 100000
+        && request.resource.data.date is string
+        && request.resource.data.date.size() == 10
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 80;
+    }
+    match /funds/{fund}/meta/settings {
+      allow read: if fund.size() >= 24;
+      allow write: if fund.size() >= 24
+        && request.resource.data.keys().hasOnly(['goal','bookby','names'])
+        && request.resource.data.names is list
+        && request.resource.data.names.size() == 3;
+    }
+  }
+}
