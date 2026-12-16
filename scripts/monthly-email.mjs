@@ -40,7 +40,7 @@ async function load() {
 const money = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function build({ deps, goal, bookby }) {
+function build({ deps, goal, bookby }, IMG = "cid:cabin@fund") {
   // Dates in America/Chicago
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }));
   const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -88,7 +88,7 @@ function build({ deps, goal, bookby }) {
     <div style="font-size:15px;color:#d7e3dc;margin-top:6px">${goal ? `${pct}% of the ${money(goal)} goal` : `set aside so far, all together`}</div>
     ${bar}
   </td></tr>
-  <tr><td style="font-size:0;line-height:0;background:#3b5b6e"><img src="${SITE}/email-cabin.png" width="600" alt="A warm-lit cabin in the woods" style="display:block;width:100%;height:auto;border:0"></td></tr>
+  <tr><td style="font-size:0;line-height:0;background:#3b5b6e"><img src="${IMG}" width="600" height="260" alt="A warm-lit cabin in the woods" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
   <tr><td style="background:#f7f5ef;padding:18px 16px 6px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       <tr>${stat(goal ? (left ? money(left) : "Done") : "No goal yet", goal ? (left ? "left to goal" : "goal reached") : "set one on the site")}
@@ -115,7 +115,7 @@ No pressure, just where things stand.`;
 }
 
 const data = await load();
-const mail = build(data);
+const mail = build(data, DRY ? "email-cabin.png" : undefined);
 if (DRY) {
   const { writeFileSync } = await import("node:fs");
   writeFileSync("email-preview.html", mail.html);
@@ -124,6 +124,7 @@ if (DRY) {
   if (!SMTP_USER || !SMTP_PASS || !EMAIL_TO) throw new Error("Missing SMTP_USER, SMTP_PASS or EMAIL_TO secret");
   const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASS } });
   const to = process.env.TEST_ONLY ? [SMTP_USER] : EMAIL_TO.split(",").map((s) => s.trim()).filter(Boolean);
-  await t.sendMail({ from: `"Cabin fund" <${SMTP_USER}>`, to, subject: (process.env.TEST_ONLY ? "[Test] " : "") + mail.subject, html: mail.html, text: mail.text });
+  await t.sendMail({ from: `"Cabin fund" <${SMTP_USER}>`, to, subject: (process.env.TEST_ONLY ? "[Test] " : "") + mail.subject, html: mail.html, text: mail.text,
+    attachments: [{ filename: "cabin.png", path: new URL("../email-cabin.png", import.meta.url).pathname, cid: "cabin@fund", contentDisposition: "inline" }] });
   console.log(`Sent "${mail.subject}" to ${to.length} recipients`);
 }
