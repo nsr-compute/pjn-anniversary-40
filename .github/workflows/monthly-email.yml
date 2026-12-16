@@ -4,7 +4,12 @@ on:
   schedule:
     # 1st of every month, 14:17 UTC (8:17 AM Central in winter, 9:17 AM in summer)
     - cron: "17 14 1 * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_only:
+        description: "Send only to the sender address (test)"
+        type: boolean
+        default: true
 
 jobs:
   send:
@@ -20,3 +25,4 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          TEST_ONLY: ${{ inputs.test_only && 'true' || '' }}

@@ -123,7 +123,7 @@ if (DRY) {
 } else {
   if (!SMTP_USER || !SMTP_PASS || !EMAIL_TO) throw new Error("Missing SMTP_USER, SMTP_PASS or EMAIL_TO secret");
   const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASS } });
-  const to = EMAIL_TO.split(",").map((s) => s.trim()).filter(Boolean);
-  await t.sendMail({ from: `"Cabin fund" <${SMTP_USER}>`, to, subject: mail.subject, html: mail.html, text: mail.text });
+  const to = process.env.TEST_ONLY ? [SMTP_USER] : EMAIL_TO.split(",").map((s) => s.trim()).filter(Boolean);
+  await t.sendMail({ from: `"Cabin fund" <${SMTP_USER}>`, to, subject: (process.env.TEST_ONLY ? "[Test] " : "") + mail.subject, html: mail.html, text: mail.text });
   console.log(`Sent "${mail.subject}" to ${to.length} recipients`);
 }
